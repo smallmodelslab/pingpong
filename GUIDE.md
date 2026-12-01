@@ -280,6 +280,8 @@ daemon that stops, are reported automatically with the pingpong version, your
 operating system and the log records just before them. Pingpong also uses PostHog
 for app usage and redacted error tracking. The website records masked session
 replays; inputs and account content are hidden. Desktop replays are disabled.
+The website also loads Google's ads tag, which measures visits from Google Ads
+and counts clicks on Sign up.
 
 ```text
 Codex/Claude version:
