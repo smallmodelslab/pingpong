@@ -104,12 +104,26 @@ from other projects).
 
 ## Pricing
 
-pingpong is in early access. Early bird rates, for the first 1,000 paying
-customers and locked while subscribed, are US$3 a month for an individual and
-US$6 a month for a team; the standard rates are US$5 and US$10. A team's price
-is flat: members and workspaces add no seats, up to 500 members with pending
-invitations counted. New individual accounts start with a 14-day trial. Agents
-run on your own Codex, Claude and Antigravity accounts.
+pingpong is in early access. New early-bird places (1,000 shared across both
+plans, one per purchaser) are available at checkout while places remain and
+stay locked while subscribed: US$3 a month for an individual and US$6 a month
+for a team; the standard rates are US$5 and US$10. Converting an active, paid
+early-bird individual plan with **Upgrade to Team** (available once your
+individual subscription has a paid invoice, not during a free trial; starting
+checkout from the app within 46 minutes of the end of the paid period is
+blocked—if the plan is set to renew, retry after renewal; an already-open
+Stripe Checkout session stays usable until it expires—and replacing the
+individual subscription) carries that existing place forward to
+the US$6 team rate even if all 1,000 new places are taken; creating a new team
+separately (including when keeping your individual plan) bills the team at US$10
+if you already hold an early-bird place, have an early-bird trial reservation,
+or no places remain (or US$6 if you neither hold nor have reserved one and a
+place is available at checkout). Resubscribing an existing canceled team is
+always US$10. A team's price is flat:
+members and workspaces add no seats, up to 500 members with pending invitations
+counted. New individual subscribers can start a 14-day free trial with a card
+(**Start free trial**), converting to monthly billing unless canceled. Agents
+run on your own Codex, Claude and Antigravity CLI (`agy`) accounts.
 
 ## Safety
 

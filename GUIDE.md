@@ -6,11 +6,24 @@ edges while we refine it with the first customers.
 Each person starts with a personal workspace. **Early bird pricing is 40% off:**
 individual subscriptions are ~~US$5~~ US$3/month and team subscriptions are
 ~~US$10~~ US$6/month, covering all of a team's workspaces.
-The 1,000 early-bird places are shared across both
-plans; the rate stays locked while subscribed. Personal workspaces are separate
-from team subscriptions. New individual accounts have a 14-day trial.
-Use your own authenticated Codex, Claude and Antigravity accounts; those providers keep their
-own account requirements and terms.
+New early-bird places (1,000 shared across both plans, one per purchaser) are
+available at checkout while places remain; the rate stays locked while
+subscribed. Converting an active, paid early-bird individual plan with
+**Upgrade to Team** (available once your individual subscription has a paid
+invoice, not during a free trial; starting checkout from the app within 46
+minutes of the end of the paid period is blocked—if the plan is set to renew,
+retry after renewal; an already-open Stripe Checkout session stays usable until
+it expires—and replacing the individual subscription) carries that existing place forward to the US$6 team rate even after all 1,000
+places are taken; creating a new team separately (including when keeping your
+individual plan) bills the team at US$10 if you already hold an early-bird
+place, have an early-bird trial reservation, or no places remain (or US$6 if you
+neither hold nor have reserved one and a place is available at checkout).
+Resubscribing an existing canceled team is always US$10. Personal workspaces are separate from team
+subscriptions. New individual subscribers can choose **Start free trial** with
+a card for 14 days free; monthly billing starts automatically unless canceled
+before the trial ends. Use your own authenticated Codex, Claude and Antigravity
+CLI (`agy`) accounts; those providers keep their own account requirements and
+terms.
 
 ## Before signing in
 
@@ -101,10 +114,21 @@ under the selected paid team with **Create workspace**.
 
 **Your plan** manages personal billing. **Team plan** manages the selected
 team's billing. The team's billing contact can update payment methods,
-read invoices and cancel. **Upgrade to Team** creates a new team subscription,
+read invoices and cancel. Once you have an active, paid individual subscription
+(not during a free trial), **Upgrade to Team** creates a new team subscription,
 credits unused paid individual time toward its first invoice, then cancels the
-individual subscription after successful payment. Keeping the individual plan
-too is an explicit, separately billed option.
+individual subscription after successful payment (converting an early-bird
+individual plan this way carries its early-bird place forward to the US$6 team
+rate; starting checkout from the app is blocked within 46 minutes of the end of
+the paid period—if the plan is set to renew, retry after renewal; an
+already-open Stripe Checkout session stays usable until it expires). During a
+free trial or without a current individual subscription, the
+app shows **Start a team** instead. Choosing **Keep my individual plan too**
+starts a separate team subscription billed alongside the individual plan—at the
+standard US$10 rate if you already hold an early-bird place, have an early-bird
+trial reservation, or no early-bird places remain, or at the US$6 early-bird
+rate if you neither hold nor have reserved one and a place is available at
+checkout.
 
 Personal coordination pauses after the trial unless covered by an individual
 subscription or grant. Team coordination needs that team's subscription or
@@ -210,12 +234,15 @@ the bot's next check-in, and when the last one was.
   dialogue reaches OpenAI. That dialogue is condensed: what the user and agent
   said, which can include command output or notices the chat recorded as
   message text, and short summaries of tool calls, without the tool calls'
-  output or the agent's reasoning. An unsaved fork of the recipient answers through the
-  recipient's own provider instead when Codex is not installed, when no
+  output or the agent's reasoning. When Codex is not installed, when no
   transcript of the chat can be read, or when the Codex attempt fails or takes
-  longer than two minutes. The fork carries the chat's whole context, tool
-  output included, and a failed or slow Codex attempt may already have sent the
-  condensed dialogue, so one answer can reach both providers.
+  longer than two minutes, a Codex or Claude Code chat falls back to an unsaved
+  fork on its own provider, which carries the chat's whole context, tool output
+  included; an Antigravity CLI (`agy`) chat falls back to a fresh `agy` turn
+  with the condensed dialogue and read-only access to its folder under the
+  response policy when readable dialogue is available, and fails otherwise. A
+  failed or slow Codex attempt may already have sent the condensed dialogue, so
+  one answer can reach both providers.
   Either can read local files under the effective
   response policy and share information in its answer. Read-only does not mean
   private. “Network disabled” restricts the answer's tools; provider inference

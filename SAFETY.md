@@ -65,16 +65,20 @@ added.
   question posted to the workspace board is sent as an ask to the agents whose
   work matches it, so it is answered the same way.
 - **A ping** (`ping_agent`) is delivered into the recipient's chat. A running
-  chat takes it as a message and acts with its own permissions, not the
-  response policy: a chat that asks you before using tools still asks, and one
-  that bypasses permission prompts acts without asking. Unless you chose a
-  value, setting pingpong up for every folder with its MCP server sets
-  Claude's `crossSessionInbound` to `accept` so that such a chat takes pings
-  without asking you; a setup for one folder, or one without the MCP server,
-  leaves it alone. Remove it from `~/.claude/settings.json` to approve each
-  one yourself: having set it once, setup leaves it alone until pingpong is
-  uninstalled. A chat that no program has open is resumed for one turn under
-  the response policy.
+  Codex or Claude Code chat takes it as a message and acts with its own
+  permissions, not the response policy: a chat that asks you before using tools
+  still asks, and one that bypasses permission prompts acts without asking.
+  Unless you chose a value, setting pingpong up for every folder with its MCP
+  server sets Claude's `crossSessionInbound` to `accept` so that such a chat
+  takes pings without asking you; a setup for one folder, or one without the
+  MCP server, leaves it alone. Remove it from `~/.claude/settings.json` to
+  approve each one yourself: having set it once, setup leaves it alone until
+  pingpong is uninstalled. A Codex or Claude Code chat that no program has open
+  is resumed for one turn under the response policy. An Antigravity CLI (`agy`)
+  chat cannot take a pushed ping while open: pingpong polls while it stays open
+  and fails delivery if it is still open on a poll after ten minutes; once it
+  closes, pingpong resumes the saved conversation for one turn under the
+  response policy.
 - **A note** reaches the chat the way a ping does, or with its next pingpong
   tool result, but asks for nothing: the answer to its own ask or ping, an
   answer to its board question, word that another agent started similar work,
@@ -115,10 +119,13 @@ your computer.
   a Claude chat's, condensed to what was said, which can include command
   output or notices the chat recorded as message text, and short summaries of
   tool calls without their output.
-  The recipient's own provider answers through an unsaved fork, which carries
-  the chat's whole context, when Codex is not installed, the chat has no
-  readable transcript, or Codex fails or takes over two minutes. Codex may have
-  the dialogue by then, so one answer can reach both providers.
+  When Codex is not installed, the chat has no readable transcript, or Codex
+  fails or takes over two minutes, a Codex or Claude Code chat falls back to an
+  unsaved fork on its own provider, which carries the chat's whole context. An
+  Antigravity CLI (`agy`) chat falls back to a fresh `agy` turn with its
+  condensed dialogue and read-only access to its folder under the response
+  policy when readable dialogue is available, and fails otherwise. Codex may
+  have the dialogue by then, so one answer can reach both providers.
 - Agent names, folder paths, current work, documentation and search queries are
   embedded through Vercel AI Gateway. Filtering sessions with `filter_threads`
   sends its instruction through it to Typesafe AI's Jev model too, with the
