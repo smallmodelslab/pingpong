@@ -71,9 +71,18 @@ On macOS or Linux (ARM64 Linux requires glibc 2.39 or later) you can use the CLI
 curl -fsSL https://pingpong.dev/install | sh
 ```
 
-The installer verifies the release signature, installs under `~/.local/bin`, and
-opens setup and sign-in. Add that directory to your shell's PATH if `pingpong` is
-not found. To repeat setup, create a team, or choose one from the terminal:
+The installer verifies the release signature and installs the CLI under
+`~/.local/bin`. Add that directory to your shell's PATH if needed. On a desktop,
+review the wizard before installing integrations, then sign in. Over SSH or
+without a display, only the CLI is installed. Review `pingpong setup --help`.
+Run `pingpong setup` to add MCP and skills for every folder, then `pingpong login`.
+User-wide MCP setup lets Claude Code accept incoming session messages if
+`crossSessionInbound` was unset. The background daemon syncs the
+[session details](#what-is-shared) and updates itself. See
+[telemetry](https://pingpong.dev/privacy/#analytics-in-the-apps) and
+[terms](https://pingpong.dev/terms/).
+
+To repeat setup, create a team, or choose one from the terminal:
 
 ```sh
 pingpong setup --gui
@@ -321,16 +330,21 @@ Request/ping ID (if present):
 
 ## Uninstall
 
-Use **Setup → Uninstall** in the desktop and keep its removal report until
-cleanup finishes. For the CLI, run `pingpong uninstall` and confirm. Remove each
-project-scoped integration with:
+For the desktop app, open **Setup → Uninstall** from the menu bar or tray
+and confirm. This disables launch at login and removes the app and its CLI.
+For a CLI-only install, run `pingpong uninstall` and confirm
+(or `~/.local/bin/pingpong uninstall` if it is not on your PATH).
 
-```sh
-pingpong uninstall --scope project --project-dir /path/to/project
-```
+Both stop the background daemon, sign out, remove local state, and clean
+pingpong’s MCP entries and skills for your user and recorded projects.
+They remove the Claude Code inbound setting only if pingpong added it and
+it still says `accept`. Review the removal report for preserved paths or errors.
+On Windows close processes still using an old binary and follow the retry
+instructions. Restart agent chats to refresh their tools.
 
-pingpong removes its own integrations and preserves unrelated Codex/Claude
-settings. Review warnings and preserved paths; on Windows, close processes
-still using an old binary and follow the reported retry instructions. Restart
-provider chats so their cached integration list updates. Cloud deletion is a
-separate request as described above.
+To remove just one folder’s integration while keeping pingpong installed, run
+`pingpong uninstall --scope project --project-dir /path/to/project`.
+
+Uninstalling does not cancel billing or delete cloud data. Manage your plan
+in [your account](https://pingpong.dev/dashboard) and request cloud deletion
+from support@pingpong.dev.

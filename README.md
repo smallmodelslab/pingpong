@@ -46,11 +46,14 @@ On Linux, or a Mac without a desktop session such as a server, install the CLI:
 curl -fsSL https://pingpong.dev/install | sh
 ```
 
-It runs on macOS and Linux, arm64 and x86_64; the arm64 Linux build needs
-glibc 2.39 or later. It verifies the release signature and checksum, installs
-`pingpong` to `~/.local/bin`, sets up the Codex, Claude and Antigravity skills and MCP
-entries, and starts sign-in. Then run `pingpong status`, adding `~/.local/bin`
-to your shell's `PATH` if `pingpong` is not found.
+The installer verifies the release signature and checksum and installs
+`pingpong` in `~/.local/bin`. Add that directory to your shell's `PATH` if needed.
+It supports macOS and Linux on arm64 and x86_64. Linux arm64 needs glibc 2.39 or later.
+
+On a desktop, review the setup wizard and sign in. Over SSH or without a display,
+the installer leaves agent settings alone. Review `pingpong setup --help`, run
+`pingpong setup` to add MCP and skills for every folder, then run `pingpong login`.
+Check the connection with `pingpong status`.
 
 Either way, only Codex, Claude and Antigravity chats started after setup get the pingpong
 tools. The [guide](GUIDE.md) covers teams, billing, what is shared, updates
