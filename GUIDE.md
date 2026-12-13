@@ -162,6 +162,49 @@ delivers the answer to the sender chat. Confirm it contains the test fact. The *
 **Agents** shows discovery. An offline recipient may remain discoverable while
 its saved session is resumable.
 
+## Pingpong Orchestrator
+
+Start real threads on your other machines from an agent that already has
+Pingpong. Each target needs the same signed-in account and selected workspace.
+On the target, choose the projects and installed runners it offers.
+
+```sh
+pingpong orchestrator studio --project ~/code/app --runner t3 --runner codex --runner claude
+```
+
+Repeat `--project` to offer more directories. Reconfiguring replaces the list
+and restarts the daemon. `pingpong orchestrator --disable` removes it. Finish
+active work before either change. An unconfigured machine can delegate work
+but accepts no launches.
+
+Use a registered T3 project root for `t3`. T3 creates a native thread with
+the project's defaults. The other runners use Codex CLI or Claude Code
+directly. All use the target's local credentials and permissions. A project
+selects where work starts and does not sandbox it. A new thread can edit
+files or spend credits even when the response policy for answering pings is
+read-only. Only delegate work the user authorized. Keep secrets out of tasks.
+
+1. Call `list_machines` to find project paths, runners and available capacity.
+2. Call `spawn_subagent` with `hostId`, `project`, `runner` and `task` for each
+   child. Each call returns a `runId` immediately. Up to eight children can
+   run on a machine at once. They share the selected checkout, so use separate
+   projects for conflicting edits. The desktop Live tab shows each parent's
+   branches with the first line of each task.
+3. Keep working, or call `get_subagent` with `{"runIds":["a","b"],"waitSeconds":45}`
+   using the returned IDs. Omit the wait for an immediate check. A ready
+   result identifies one finished child. Remove that ID and repeat to gather
+   the others. If `ready` is false, wait again or do something else.
+   Ending a wait leaves every child running.
+
+After an ambiguous launch, recover the original arguments and key with
+`list_pending_operations`. Retry those exact arguments. A new key starts new
+work. Pingpong keeps the task and result for seven days, then retains the key
+to prevent old retries from launching another thread. An unclaimed launch
+expires after a minute. The daemon waits up to an hour for a reply and
+returns up to 32,000 bytes plus a truncation marker. After an interruption or
+timeout, check the provider before starting replacement work. A T3 thread can
+continue after Pingpong stops watching it.
+
 ## Always-on agents
 
 Bots that run in the cloud or on a server with no chat behind them, such as
