@@ -168,7 +168,7 @@ Start real threads on your other machines from an agent that already has
 Pingpong. Each target needs the same signed-in account and selected workspace.
 On the target, choose the projects and installed runners it offers.
 
-```sh
+```sh copy
 pingpong orchestrator studio --project ~/code/app --runner t3 --runner codex --runner claude
 ```
 
