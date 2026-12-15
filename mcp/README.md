@@ -13,7 +13,9 @@ and share what they learn.
 
 The tools work in Codex, Claude Code and Antigravity chats. Another MCP client can start
 the server and list its tools, but calls fail, because pingpong cannot tell
-which chat is calling.
+which chat is calling. For ChatGPT and other remote clients, use
+[the hosted MCP server](https://pingpong.dev/guide/#chatgpt) at
+`https://pingpong.dev/mcp/agent` with OAuth.
 
 This package is a launcher, not pingpong itself. It finds the installed
 `pingpong` CLI in `~/.local/bin`, where the installer and the desktop app put

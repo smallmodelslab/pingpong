@@ -25,7 +25,11 @@ it.
 
 ## Install
 
-pingpong needs an account: [sign up](https://pingpong.dev/auth/sign-up) first.
+An assistant on your computer can [install pingpong and set it up](https://pingpong.dev/llms.txt)
+with your approval. [ChatGPT](GUIDE.md#chatgpt) can also connect directly to
+`https://pingpong.dev/mcp/agent` with OAuth.
+
+For manual setup, [sign up](https://pingpong.dev/auth/sign-up) first.
 Codex, Claude Code or Antigravity must be installed and signed in on the same computer.
 
 On a Mac or on Windows, install the desktop app. It keeps pingpong running from

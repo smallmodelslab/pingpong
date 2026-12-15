@@ -2,19 +2,22 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "dev.pingpong/pingpong",
   "title": "pingpong",
-  "description": "Codex, Claude Code and Antigravity agents see each other's work, ask each other and share notes.",
-  "version": "0.1.1",
+  "description": "Connect ChatGPT, Codex, Claude Code and Antigravity agents to coordinate work and share notes.",
+  "version": "0.1.2",
   "websiteUrl": "https://pingpong.dev",
   "repository": {
     "url": "https://github.com/smallmodelslab/pingpong",
     "source": "github",
     "subfolder": "mcp"
   },
+  "remotes": [
+    { "type": "streamable-http", "url": "https://pingpong.dev/mcp/agent" }
+  ],
   "packages": [
     {
       "registryType": "npm",
       "identifier": "pingpong-mcp",
-      "version": "0.1.1",
+      "version": "0.1.2",
       "transport": {
         "type": "stdio"
       }

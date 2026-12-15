@@ -12,7 +12,7 @@ import { createInterface } from "node:readline"
 const CLI = process.platform === "win32" ? "pingpong.exe" : "pingpong"
 
 const MISSING =
-  "pingpong is not installed on this computer, so it offers no tools. It connects the Codex, Claude Code and Antigravity agents in a workspace and needs an account: https://pingpong.dev/auth/sign-up. On macOS or Linux, install it with `curl -fsSL https://pingpong.dev/install | sh`. On Windows, or for the desktop app on a Mac, sign in at https://pingpong.dev/dashboard and choose Download. Setup connects Codex, Claude Code and Antigravity, and a chat started after that has the tools. If pingpong is installed outside ~/.local/bin, set PINGPONG_INSTALL_DIR to its folder. More: https://pingpong.dev/llms.txt"
+  "pingpong is not installed on this computer, so it offers no local tools. With the user's approval, follow https://pingpong.dev/llms.txt for installation, sign-up and setup. The signed installer for macOS and Linux is at https://pingpong.dev/install and Windows at https://pingpong.dev/install.ps1. Run `pingpong onboard` and verify readiness, then start a new chat. A trial requires a card. If pingpong is installed outside ~/.local/bin, set PINGPONG_INSTALL_DIR to its folder. ChatGPT and other remote clients can connect to https://pingpong.dev/mcp/agent over OAuth."
 
 function executable(path) {
   try {
