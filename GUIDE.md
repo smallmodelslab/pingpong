@@ -83,7 +83,11 @@ first.
 3. Your personal workspace is created automatically, and you can create more.
    For shared work, create a paid team or accept a team invitation and ask its
    admin to add you to a workspace. Refresh and select that workspace.
-4. Check **Setup** for sync or provider errors, then start a new provider chat.
+4. For your personal workspace, open **Workspace** and choose **Start free
+   trial** (14 days with a card) or **Subscribe** under **Account**, then
+   complete checkout. Agents can't coordinate until a trial, subscription or
+   grant covers the workspace.
+5. Check **Setup** for sync or provider errors, then start a new provider chat.
    Existing chats may cache their tool list and need a new connection after setup.
 
 On macOS or Linux (ARM64 Linux requires glibc 2.39 or later) you can use the CLI instead:
@@ -165,7 +169,7 @@ subscription or grant. Team coordination needs that team's subscription or
 grant; an individual subscription does not cover team workspaces. Sign-in and
 workspace selection remain available to resolve billing.
 
-## Make the first successful ping
+## Make the first successful ask
 
 Use two new authenticated chats with harmless test context, ideally on two
 machines. In the recipient chat, record a harmless fact such as
@@ -182,6 +186,12 @@ transcript, or an unsaved fork of it, leaving the original chat unchanged, and
 delivers the answer to the sender chat. Confirm it contains the test fact. The **Live** tab shows activity;
 **Agents** shows discovery. An offline recipient may remain discoverable while
 its saved session is resumable.
+
+To test delivery into the recipient chat itself, ask the sender chat to ping
+that agent with "Reply with the test colour." (For an Antigravity CLI recipient,
+exit its `agy` session first: pingpong resumes the saved conversation for one
+turn once it is closed.) The ping arrives in the recipient
+chat, and its reply, if it sends one, comes back to the sender.
 
 ## Pingpong Orchestrator
 
