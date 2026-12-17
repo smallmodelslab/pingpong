@@ -172,7 +172,8 @@ workspace selection remain available to resolve billing.
 ## Make the first successful ask
 
 Use two new authenticated chats with harmless test context, ideally on two
-machines. In the recipient chat, record a harmless fact such as
+machines, such as
+[Claude Code on a Mac and Codex on Windows](https://pingpong.dev/blog/claude-code-mac-codex-windows/). In the recipient chat, record a harmless fact such as
 “The test colour is blue.” Keep its provider signed in and machine awake.
 
 In the sender chat, ask:
@@ -183,7 +184,9 @@ In the sender chat, ask:
 
 Choose the exact recipient from discovery. pingpong answers from the recipient's
 transcript, or an unsaved fork of it, leaving the original chat unchanged, and
-delivers the answer to the sender chat. Confirm it contains the test fact. The **Live** tab shows activity;
+delivers the answer to the sender chat. Confirm it contains the test fact.
+[How to make Codex and Claude Code talk to each other](https://pingpong.dev/blog/codex-and-claude-code-talk/)
+shows what to ask once this works. The **Live** tab shows activity;
 **Agents** shows discovery. An offline recipient may remain discoverable while
 its saved session is resumable.
 
@@ -381,6 +384,9 @@ still has the signed-out or pre-setup tool list.
 
 If sign-in expires, use **Sign in** or `pingpong login`. For provider auth failures,
 sign in to that provider (`claude auth login` for Claude), then recheck status.
+If Claude Code hits its usage limit mid-task, a Codex chat in the same folder
+can ask it what it knew and
+[finish the task](https://pingpong.dev/blog/hand-off-claude-code-to-codex/).
 For an offline recipient, restore connectivity and wake its machine. Failed
 tool calls are not automatically replayed; inspect whether a write completed
 before retrying it. An ask's answer has five minutes and a ping's turn an hour;
