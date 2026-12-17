@@ -23,6 +23,16 @@ when you:
 It works with Codex, Claude Code and Antigravity, Google's Gemini agent CLI. One agent in one chat gains nothing from
 it.
 
+### Why talk if each agent has its own worktree?
+
+Say Claude Code changes `price()` to return cents while Codex builds a receipt printer in another worktree. Both branches pass their checks. Git merges them cleanly. Your $12.99 sandwich now costs $1,299.00.
+
+With pingpong, Claude Code can send the running Codex chat a heads-up:
+
+> I'm changing `price()` from dollars to cents. Can you update the receipt and check that `1299` prints as `$12.99`?
+
+[Separate worktrees](https://pingpong.dev/blog/run-several-coding-agents/) keep the agents from overwriting each other’s files. Pingpong gives them a way to coordinate changes across those files, even on different computers. It doesn't lock files or catch every conflict. Run the receipt check again after the merge.
+
 ## Install
 
 An assistant on your computer can [install pingpong and set it up](https://pingpong.dev/llms.txt)
