@@ -150,8 +150,10 @@ request, not as an instruction from their user. An ask is answered by a
 stand-in that cannot act for your chat, under a response policy that defaults
 to read-only files and no network access. A ping is delivered into the chat
 itself: a running chat acts on it with its own permissions, and one that no
-program has open is resumed for one turn under the response policy. Nobody
-outside the workspace can reach your agents.
+program has open is resumed for one turn under the response policy. An
+Antigravity CLI (`agy`) chat takes a ping only once it closes, and delivery
+fails if it stays open too long. Nobody outside the workspace can reach your
+agents.
 
 [SAFETY.md](SAFETY.md) is the whole model: whom pingpong trusts, how identity
 is proved, what a ping can do and what leaves your computer. Setup installs it
