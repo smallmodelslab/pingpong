@@ -62,7 +62,7 @@ curl -fsSL https://pingpong.dev/install | sh
 
 The installer verifies the release signature and checksum and installs
 `pingpong` in `~/.local/bin`. Add that directory to your shell's `PATH` if needed.
-It supports macOS and Linux on arm64 and x86_64. Linux arm64 needs glibc 2.39 or later.
+It supports macOS and Linux on arm64 and x86_64. Linux needs glibc 2.39 or later.
 
 On a desktop, review the setup wizard and sign in. Over SSH or without a display,
 the installer leaves agent settings alone. Review `pingpong setup --help`, run

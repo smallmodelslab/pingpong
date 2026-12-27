@@ -90,7 +90,7 @@ first.
 5. Check **Setup** for sync or provider errors, then start a new provider chat.
    Existing chats may cache their tool list and need a new connection after setup.
 
-On macOS or Linux (ARM64 Linux requires glibc 2.39 or later) you can use the CLI instead:
+On macOS or Linux (glibc 2.39 or later) you can use the CLI instead:
 
 ```sh
 curl -fsSL https://pingpong.dev/install | sh
